@@ -12,7 +12,7 @@ _core:
 id: news_item_fi
 label: 'News item | FI'
 type: 'canonical_entities:node'
-pattern: '[group-news-parent:path]/[node:short-title]'
+pattern: '/[group-news-parent:path]/[node:short-title]'
 selection_criteria:
   6bd3a713-4f32-4ea3-84f2-bd3c0faae75e:
     id: 'entity_bundle:node'
