@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\helfi_kasko_content\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\FormatterBase;
@@ -49,15 +50,28 @@ final class OntologyWordDetailsFormatter extends FormatterBase {
       throw new \InvalidArgumentException('The "tpr_ontologyword_details_formatter" can only be used with tpr_unit entities.');
     }
 
+    // The output depends on the unit, the referenced ontologyword details and
+    // the current school year setting. Cacheability metadata must be applied
+    // to every return value, including empty ones, so cached pages get
+    // invalidated when any of these change.
+    $cacheability = CacheableMetadata::createFromObject($entity)
+      ->addCacheTags([SchoolUtility::SCHOOL_SETTINGS_CACHE_TAG]);
+
     // Show only for comprehensive schools.
     if (!UnitCategoryUtility::entityHasCategory($entity, UnitCategoryUtility::COMPREHENSIVE_SCHOOL)) {
-      return [];
+      $elements = [];
+      $cacheability->applyTo($elements);
+      return $elements;
     }
 
     $elements = [];
     $emphasizedEducationItems = [];
     $schoolYear = SchoolUtility::getCurrentComprehensiveSchoolYear();
     $ontologywordDetails = $items->referencedEntities();
+
+    foreach ($ontologywordDetails as $ontologywordDetail) {
+      $cacheability->addCacheableDependency($ontologywordDetail);
+    }
 
     // Determine if the school is Swedish-speaking school.
     $isSwedishSpeakingSchool = FALSE;
@@ -120,6 +134,8 @@ final class OntologyWordDetailsFormatter extends FormatterBase {
       $elements['#theme'] = 'tpr_ontologyword_details_formatter';
       $elements['#schoolyear'] = $schoolYear;
     }
+
+    $cacheability->applyTo($elements);
 
     return $elements;
   }
