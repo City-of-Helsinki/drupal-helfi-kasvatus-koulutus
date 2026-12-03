@@ -18,7 +18,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('helfi_kasko_content')]
 #[RunTestsInSeparateProcesses]
-#[CoversClass(SchoolUtility::class)]
 class SchoolUtilityTest extends KernelTestBase {
 
   private const string CACHE_ID = 'helfi_kasko_content_test';
