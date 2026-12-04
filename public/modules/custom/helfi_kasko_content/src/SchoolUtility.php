@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\helfi_kasko_content;
 
+use Drupal\Core\Cache\Cache;
+
 /**
  * Contains helper functions for school addons.
  */
@@ -15,6 +17,11 @@ class SchoolUtility {
   public const HIGH_SCHOOL_YEAR_KEY = 'helfi_kasko_content.high_school_year';
   public const COMPREHENSIVE_SCHOOL_YEAR_KEY = 'helfi_kasko_content.comprehensive_school_year';
   public const ADDITIONAL_SCHOOLS = 'helfi_kasko_content.additional_schools_to_school_index';
+
+  /**
+   * Cache tag invalidated when school settings (e.g. school years) change.
+   */
+  public const SCHOOL_SETTINGS_CACHE_TAG = 'helfi_kasko_content:school_settings';
 
   /**
    * Helper function to get the current high school year.
@@ -60,7 +67,7 @@ class SchoolUtility {
    *   The current school year, e.g. "2022-2023".
    */
   public static function setCurrentHighSchoolYear(string $schoolYear) {
-    \Drupal::state()->set(self::HIGH_SCHOOL_YEAR_KEY, $schoolYear);
+    self::setSetting(self::HIGH_SCHOOL_YEAR_KEY, $schoolYear);
   }
 
   /**
@@ -70,7 +77,7 @@ class SchoolUtility {
    *   The current school year, e.g. "2022-2023".
    */
   public static function setCurrentComprehensiveSchoolYear(string $schoolYear) {
-    \Drupal::state()->set(self::COMPREHENSIVE_SCHOOL_YEAR_KEY, $schoolYear);
+    self::setSetting(self::COMPREHENSIVE_SCHOOL_YEAR_KEY, $schoolYear);
   }
 
   /**
@@ -80,7 +87,29 @@ class SchoolUtility {
    *   A comma separated list of additional schools, e.g. "1234,2345,3456".
    */
   public static function setAdditionalSchools(string $additionalSchools) {
-    \Drupal::state()->set(self::ADDITIONAL_SCHOOLS, $additionalSchools);
+    self::setSetting(self::ADDITIONAL_SCHOOLS, $additionalSchools);
+  }
+
+  /**
+   * Stores a school setting and invalidates dependent caches if it changed.
+   *
+   * State API values carry no cacheability metadata, so rendered output
+   * depending on these settings uses SCHOOL_SETTINGS_CACHE_TAG instead.
+   * Note that setting the values directly with "drush state:set" bypasses
+   * this, and requires clearing caches manually.
+   *
+   * @param string $key
+   *   The state key.
+   * @param string $value
+   *   The value.
+   */
+  private static function setSetting(string $key, string $value): void {
+    $state = \Drupal::state();
+    if ($state->get($key) === $value) {
+      return;
+    }
+    $state->set($key, $value);
+    Cache::invalidateTags([self::SCHOOL_SETTINGS_CACHE_TAG]);
   }
 
   /**
