@@ -5136,16 +5136,16 @@
         },
         {
             "name": "drupal/helfi_platform_config",
-            "version": "5.6.8",
+            "version": "5.6.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config.git",
-                "reference": "e5bb8d789de0db908bcb8ff1e8490a165b24b3cf"
+                "reference": "e28c5ba6629a25b6e2b0de35b820d0444ac4bfd6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-helfi-platform-config/zipball/e5bb8d789de0db908bcb8ff1e8490a165b24b3cf",
-                "reference": "e5bb8d789de0db908bcb8ff1e8490a165b24b3cf",
+                "url": "https://api.github.com/repos/City-of-Helsinki/drupal-helfi-platform-config/zipball/e28c5ba6629a25b6e2b0de35b820d0444ac4bfd6",
+                "reference": "e28c5ba6629a25b6e2b0de35b820d0444ac4bfd6",
                 "shasum": ""
             },
             "require": {
@@ -5282,11 +5282,11 @@
             ],
             "description": "HELfi platform config",
             "support": {
-                "source": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/tree/5.6.8",
+                "source": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/tree/5.6.9",
                 "issues": "https://github.com/City-of-Helsinki/drupal-helfi-platform-config/issues"
             },
-            "time": "2026-12-02T08:43:59+00:00",
-            "published-time": "2026-12-02T08:46:11+00:00"
+            "time": "2026-12-03T13:42:53+00:00",
+            "published-time": "2026-12-03T13:43:53+00:00"
         },
         {
             "name": "drupal/helfi_proxy",
