@@ -159,8 +159,11 @@ class OntologyWordDetailsFormatterTest extends KernelTestBase {
     ]);
     $unit->save();
 
+    /** @var array<string, mixed> $result */
     $result = $this->sut->viewElements($unit->get('field_ontologyword_details'), 'en');
-    $this->assertEmpty($result);
+    $this->assertEmpty(array_diff_key($result, ['#cache' => TRUE]));
+    $this->assertContains(SchoolUtility::SCHOOL_SETTINGS_CACHE_TAG, $result['#cache']['tags']);
+    $this->assertContains('tpr_unit:1', $result['#cache']['tags']);
   }
 
   /**
@@ -176,8 +179,50 @@ class OntologyWordDetailsFormatterTest extends KernelTestBase {
     ]);
     $unit->save();
 
+    /** @var array<string, mixed> $result */
     $result = $this->sut->viewElements($unit->get('field_ontologyword_details'), 'en');
-    $this->assertEmpty($result);
+    $this->assertEmpty(array_diff_key($result, ['#cache' => TRUE]));
+    $this->assertContains(SchoolUtility::SCHOOL_SETTINGS_CACHE_TAG, $result['#cache']['tags']);
+  }
+
+  /**
+   * Tests cacheability when no detail items match the current school year.
+   *
+   * This empty result must still carry the referenced entities' tags and the
+   * school settings tag, otherwise a page cached with the element missing is
+   * never invalidated.
+   */
+  public function testCacheabilityWithoutCurrentYearItems(): void {
+    $detail = OntologyWordDetails::create([
+      'id' => 601,
+      'name' => 'Emphasis',
+      'ontologyword_id' => '1',
+      'detail_items' => [
+        [
+          'schoolyear' => '2099-2100',
+          'clarification' => 'Future item',
+        ],
+      ],
+    ]);
+    $detail->save();
+
+    $unit = Unit::create([
+      'id' => 6,
+      'name' => 'School',
+      'field_categories' => [
+        ['value' => UnitCategoryUtility::COMPREHENSIVE_SCHOOL],
+      ],
+      'field_ontologyword_details' => [$detail],
+    ]);
+    $unit->save();
+
+    /** @var array<string, mixed> $result */
+    $result = $this->sut->viewElements($unit->get('field_ontologyword_details'), 'en');
+
+    $this->assertArrayNotHasKey('#theme', $result);
+    $this->assertContains('tpr_ontology_word_details:601', $result['#cache']['tags']);
+    $this->assertContains('tpr_unit:6', $result['#cache']['tags']);
+    $this->assertContains(SchoolUtility::SCHOOL_SETTINGS_CACHE_TAG, $result['#cache']['tags']);
   }
 
   /**
@@ -289,6 +334,7 @@ class OntologyWordDetailsFormatterTest extends KernelTestBase {
     ]);
     $unit->save();
 
+    /** @var array<string, mixed> $result */
     $result = $this->sut->viewElements($unit->get('field_ontologyword_details'), 'en');
 
     $this->assertArrayHasKey('#b2', $result);
@@ -328,6 +374,7 @@ class OntologyWordDetailsFormatterTest extends KernelTestBase {
     ]);
     $unit->save();
 
+    /** @var array<string, mixed> $result */
     $result = $this->sut->viewElements($unit->get('field_ontologyword_details'), 'en');
 
     $this->assertArrayHasKey('#special_emphasis_1', $result);
@@ -361,10 +408,13 @@ class OntologyWordDetailsFormatterTest extends KernelTestBase {
     ]);
     $unit->save();
 
+    /** @var array<string, mixed> $result */
     $result = $this->sut->viewElements($unit->get('field_ontologyword_details'), 'en');
 
     $this->assertArrayHasKey('#schoolyear', $result);
     $this->assertEquals(self::SCHOOL_YEAR, $result['#schoolyear']);
+    $this->assertContains('tpr_ontology_word_details:501', $result['#cache']['tags']);
+    $this->assertContains(SchoolUtility::SCHOOL_SETTINGS_CACHE_TAG, $result['#cache']['tags']);
   }
 
 }
