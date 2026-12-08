@@ -18,7 +18,7 @@ display:
             format_custom_true: Publicerad
           separator: ', '
         changed:
-          label: 'Uppdaterad av användare'
+          label: Uppdaterad
           separator: ', '
         edit_node:
           text: Redigera
