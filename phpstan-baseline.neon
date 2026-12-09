@@ -421,12 +421,6 @@ parameters:
 			path: public/modules/custom/helfi_kasko_content/src/Plugin/Field/FieldFormatter/OntologyWordDetailsFormatter.php
 
 		-
-			message: '#^Method Drupal\\helfi_kasko_content\\Plugin\\Field\\FieldFormatter\\OntologyWordDetailsFormatter\:\:viewElements\(\) should return array\<int, array\<int\|string, mixed\>\> but returns array\<array\<string, mixed\>\|string\|null\>\.$#'
-			identifier: return.type
-			count: 1
-			path: public/modules/custom/helfi_kasko_content/src/Plugin/Field/FieldFormatter/OntologyWordDetailsFormatter.php
-
-		-
 			message: '#^Interface Drupal\\search_api\\Datasource\\DatasourceInterface referenced with incorrect case\: Drupal\\search_api\\Datasource\\DataSourceInterface\.$#'
 			identifier: interface.nameCase
 			count: 2

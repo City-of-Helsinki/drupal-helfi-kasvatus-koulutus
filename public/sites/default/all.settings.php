@@ -9,9 +9,6 @@ $databases['default']['default']['init_commands'] = [
   'sql_mode' => 'SET sql_mode="STRICT_TRANS_TABLES,STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,TRADITIONAL,NO_ENGINE_SUBSTITUTION"',
 ];
 
-// Elastic proxy URL.
-$config['elastic_proxy.settings']['elastic_proxy_url'] = getenv('ELASTIC_PROXY_URL');
-
 // Sentry DSN for React.
 $config['react_search.settings']['sentry_dsn_react'] = getenv('SENTRY_DSN_REACT');
 
@@ -33,7 +30,6 @@ $additionalEnvVars = [
   'SENTRY_DSN',
   'SENTRY_ENVIRONMENT',
   // Project specific variables.
-  'ELASTIC_PROXY_URL',
   'ELASTICSEARCH_URL',
   'ELASTIC_USER',
   'ELASTIC_PASSWORD',
