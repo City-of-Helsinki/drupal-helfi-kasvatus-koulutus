@@ -32,6 +32,7 @@ class TokenHooksTest extends KernelTestBase {
     'field',
     'node',
     'text',
+    'filter',
     'link',
     'linkit',
     'path',

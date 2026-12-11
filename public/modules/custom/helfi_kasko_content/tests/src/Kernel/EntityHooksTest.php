@@ -40,6 +40,7 @@ class EntityHooksTest extends KernelTestBase {
     'link',
     'address',
     'text',
+    'filter',
     'media',
     'telephone',
     'image',
