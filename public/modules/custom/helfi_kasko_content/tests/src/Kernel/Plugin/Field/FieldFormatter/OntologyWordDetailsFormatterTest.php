@@ -42,6 +42,7 @@ class OntologyWordDetailsFormatterTest extends KernelTestBase {
     'link',
     'address',
     'text',
+    'filter',
     'media',
     'telephone',
     'image',
