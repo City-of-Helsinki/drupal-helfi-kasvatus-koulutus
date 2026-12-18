@@ -28,6 +28,7 @@ class SchoolParentConstraintValidatorTest extends KernelTestBase {
     'field',
     'node',
     'text',
+    'filter',
     'link',
     'linkit',
     'helfi_api_base',
