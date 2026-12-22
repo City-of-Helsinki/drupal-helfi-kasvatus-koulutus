@@ -17,6 +17,7 @@ dependencies:
     - paragraphs.paragraphs_type.event_list
     - paragraphs.paragraphs_type.from_library
     - paragraphs.paragraphs_type.group_news
+    - paragraphs.paragraphs_type.helsinki_near_you
     - paragraphs.paragraphs_type.high_school_search
     - paragraphs.paragraphs_type.image
     - paragraphs.paragraphs_type.image_gallery
@@ -74,6 +75,7 @@ settings:
       news_list: news_list
       image_gallery: image_gallery
       number_highlights: number_highlights
+      helsinki_near_you: helsinki_near_you
       service_list_search: service_list_search
       unit_search: unit_search
       unit_contact_card: unit_contact_card
@@ -114,6 +116,9 @@ settings:
         enabled: true
       group_news:
         weight: 24
+        enabled: true
+      helsinki_near_you:
+        weight: 18
         enabled: true
       high_school_search:
         weight: 22

@@ -7,6 +7,7 @@ dependencies:
     - search_api.server.default
   module:
     - helfi_kasko_content
+    - helfi_platform_config
     - helfi_react_search
     - helfi_recommendations
     - helfi_tpr
@@ -46,10 +47,44 @@ field_settings:
     dependencies:
       module:
         - helfi_tpr
-  media_as_objects:
-    label: 'Media objects'
-    property_path: media_as_objects
-    type: object
+  main_image_url:
+    label: 'Main image: URL'
+    datasource_id: 'entity:tpr_unit'
+    property_path: main_image_url
+    type: string
+    configuration:
+      field_name: picture_url_override
+      image_styles:
+        -
+          id: 1_5_304w_203h
+          breakpoint: '1248'
+        -
+          id: 1_5_294w_196h
+          breakpoint: '992'
+        -
+          id: 1_5_220w_147h
+          breakpoint: '768'
+        -
+          id: 1_5_176w_118h
+          breakpoint: '576'
+        -
+          id: 1_5_511w_341h
+          breakpoint: '320'
+        -
+          id: 1_5_608w_406w_lq
+          breakpoint: 1248_2x
+        -
+          id: 1_5_588w_392h_lq
+          breakpoint: 992_2x
+        -
+          id: 1_5_440w_294h_lq
+          breakpoint: 768_2x
+        -
+          id: 1_5_352w_236h_lq
+          breakpoint: 576_2x
+        -
+          id: 1_5_1022w_682h_lq
+          breakpoint: 320_2x
   name:
     label: Name
     datasource_id: 'entity:tpr_unit'
@@ -129,9 +164,7 @@ processor_settings:
   helfi_kasko_content_additional_filters: {  }
   helfi_kasko_content_is_school: {  }
   language_with_fallback: {  }
-  media_reference_to_object:
-    fields:
-      picture_url_override: true
+  main_image_url: {  }
   project_execution_schedule: {  }
   project_plan_schedule: {  }
   rendered_item: {  }
