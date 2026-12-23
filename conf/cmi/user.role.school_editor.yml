@@ -20,6 +20,7 @@ dependencies:
     - file
     - filter
     - group
+    - helfi_ai
     - helfi_tpr
     - media
     - node
@@ -75,6 +76,8 @@ permissions:
   - 'setup own tfa'
   - 'translate editable entities'
   - 'update media'
+  - 'use helfi ai summary'
+  - 'use helfi ai title suggestion'
   - 'use text format full_html'
   - 'use text format minimal'
   - 'view all media revisions'

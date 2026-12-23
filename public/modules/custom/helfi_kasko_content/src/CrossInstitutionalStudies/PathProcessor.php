@@ -31,7 +31,7 @@ readonly class PathProcessor implements InboundPathProcessorInterface, OutboundP
       ->getId();
 
     try {
-      $pattern = match($langcode) {
+      $pattern = match ($langcode) {
         'fi' => '/ristiinopiskelu/',
         'sv' => '/korsstudier/',
         // No need to alter the English path here.
@@ -65,7 +65,7 @@ readonly class PathProcessor implements InboundPathProcessorInterface, OutboundP
       }
 
       try {
-        $translated = match($langcode) {
+        $translated = match ($langcode) {
           'fi' => '/ristiinopiskelu/',
           'sv' => '/korsstudier/',
           // No need to alter the English path here.

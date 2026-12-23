@@ -28,8 +28,9 @@
       // Only one of the two emphasis fields may be selected.
       const disableOtherSelects = (selected, selectElements) => {
         if (selected.value !== 'All') {
-          /** biome-ignore lint/suspicious/useIterableCallbackReturn: @todo UHF-12501 */
-          selectElements.forEach((select) => toggleSelectActivity(select, select !== selected));
+          selectElements.forEach((select) => {
+            toggleSelectActivity(select, select !== selected);
+          });
         } else {
           selectElements.forEach((select) => {
             if (select !== selected) {
@@ -45,8 +46,9 @@
           '.unit-search--high-school .js-form-item-mission .form-select',
       );
 
-      /** biome-ignore lint/suspicious/useIterableCallbackReturn: @todo UHF-12501 */
-      selectElements.forEach((select) => disableOtherSelects(select, selectElements));
+      selectElements.forEach((select) => {
+        disableOtherSelects(select, selectElements);
+      });
 
       selectElements.forEach((select) => {
         select.addEventListener('change', () => disableOtherSelects(select, selectElements));
