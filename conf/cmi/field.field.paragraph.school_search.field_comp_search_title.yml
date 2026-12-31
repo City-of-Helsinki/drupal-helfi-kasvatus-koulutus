@@ -2,6 +2,9 @@ uuid: b57da53f-4e50-48c2-b51b-3958b52244d4
 langcode: en
 status: true
 dependencies:
+  config:
+    - field.storage.paragraph.field_comp_search_title
+    - paragraphs.paragraphs_type.school_search
   enforced:
     config:
       - field.storage.paragraph.field_comp_search_title

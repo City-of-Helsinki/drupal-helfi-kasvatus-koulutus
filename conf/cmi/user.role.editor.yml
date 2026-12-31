@@ -31,6 +31,7 @@ dependencies:
     - helfi_ai
     - helfi_api_base
     - helfi_kasko_content
+    - helfi_search
     - helfi_tpr
     - helfi_users
     - locale
@@ -219,6 +220,7 @@ permissions:
   - 'view comprehensive_school_subpage revisions'
   - 'view editoria11y checker'
   - 'view helfi_multisite_content external entity'
+  - 'view helfi_search similar content'
   - 'view landing_page revisions'
   - 'view linkedevents_event external entity'
   - 'view linkedevents_event external entity collection'

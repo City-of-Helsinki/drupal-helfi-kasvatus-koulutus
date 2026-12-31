@@ -2,6 +2,8 @@ uuid: eb18db16-38bd-486d-9278-f6490478b595
 langcode: en
 status: true
 dependencies:
+  config:
+    - group.relationship_type.group_content_type_5e8b00831189e
   enforced:
     config:
       - group.relationship_type.group_content_type_5e8b00831189e

@@ -178,7 +178,7 @@ function helfi_group_form_menu_link_content_form_alter(&$form, FormStateInterfac
  *
  * @param array $form
  *   The form.
- * @param Drupal\Core\Form\FormStateInterface $form_state
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
  *   The form state.
  *
  * @throws \Drupal\Core\Entity\EntityStorageException

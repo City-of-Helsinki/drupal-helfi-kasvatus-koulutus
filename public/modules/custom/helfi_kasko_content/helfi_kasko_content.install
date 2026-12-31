@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Drupal\Core\Entity\EntityStorageException;
 use Drupal\helfi_kasko_content\SchoolUtility;
+use Drupal\locale\LocaleJs;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\Entity\Vocabulary;
 use Drupal\user\Entity\Role;
@@ -128,7 +129,7 @@ function helfi_kasko_content_update_9004() {
   foreach ([
     'themes/contrib/hdbt/dist/js/school-search.min.js',
   ] as $file) {
-    _locale_parse_js_file($file);
+    \Drupal::service(LocaleJs::class)->parseJsFile($file);
   }
 }
 
